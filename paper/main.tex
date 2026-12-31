@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\R}{\mathbb{R}}
+\title{Equality in the Birthday Inequality\\ for Products of Surreal Monomials}
+\author{Park JuHyeok\\ \small ORCID 0009-0003-7180-273X}
+\date{v0.1.0, 31 December 2026 (working draft, not peer reviewed)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $x=r\omega^a$, $y=s\omega^c$ with $r,s\in\R\setminus\{0\}$ and $a,c\in\R$ we determine exactly when
+$b(xy)=b(x)\otimes b(y)$, where $b$ is the birthday and $\otimes$ the natural product, and show that
+$b(xy)\le b(x)\otimes b(y)$ for all such monomials. The proofs rest on Gonshor's sign-expansion
+theorems. They have not been independently refereed.
+\end{abstract}
+
+\section{Setting}
+Let $\D=\mathbb Z[1/2]$. For a surreal $a$, $b(a)$ is the length of its sign expansion and $a^+$
+the number of pluses in it. Gonshor \cite[Thm.~5.11, 5.12]{Gon}: the expansion of $\omega^a$ is a plus
+followed, for each position $\tau$ of $a$, by $\omega^{q_\tau+1}$ copies of the sign at $\tau$, where
+$q_\tau$ counts the pluses before $\tau$; for $r>0$, the expansion of $r\omega^a$ is that of $\omega^a$
+followed by each sign of $r$ after the first, repeated $\omega^{a^+}$ times; negation flips all signs.
+Hence
+\begin{equation}\label{eq:b}
+b(\omega^a)=1+\sum_{\tau<b(a)}\omega^{q_\tau+1},\qquad b(r\omega^a)=b(\omega^a)+\omega^{a^+}\rho(r),
+\qquad 1+\rho(r)=b(r).
+\end{equation}
+For real $r\ne0$, $b(r)$ is a positive integer if $r\in\D$ and $\omega$ otherwise.
+We write $p(a)=a^+$. For $a\in\D$ one has $p(a)=\max(\lfloor a\rfloor,0)+s(\{a\})$, with $s$ the binary digit sum.
+
+The \emph{trivial} cases $x=\pm1$ or $y=\pm1$ always give equality.
+
+\section{Non-dyadic exponents}
+If $a\in\R\setminus\D$, its expansion has length $\omega$ and infinitely many signs of each kind,
+so $p(a)=\omega$ and \eqref{eq:b} gives $b(\omega^a)=\omega^\omega$ and
+\begin{equation}\label{eq:nd}
+b(r\omega^a)=\omega^\omega+\omega^\omega\rho(r)=\omega^\omega\, b(r).
+\end{equation}
+If $e\in\D$, then $b(t\omega^e)<\omega^\omega$.
+
+\begin{theorem}\label{t:two}
+If $a,c\notin\D$, then $b(xy)<b(x)\otimes b(y)$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:nd}, $b(x)\otimes b(y)\ge\omega^\omega\otimes\omega^\omega=\omega^{\omega\cdot 2}$.
+If $a+c\notin\D$ then $b(xy)=\omega^\omega b(rs)\le\omega^{\omega+1}$; if $a+c\in\D$ then $b(xy)<\omega^\omega$.
+Both are below $\omega^{\omega\cdot2}$.
+\end{proof}
+
+\begin{lemma}\label{l:coef}
+For $r,s\in\D\setminus\{0\}$: $b(rs)\le b(r)b(s)$, with equality iff $|r|=1$, or $|s|=1$, or $r,s\in\mathbb Z$.
+\end{lemma}
+\begin{proof}
+Signs do not matter, so let $r,s>0$. An integer $n$ has $b(n)=n$. A non-integer $r$ with reduced
+denominator $2^k$ has $b(r)=N+1+k$, $N=\lfloor r\rfloor$. The cases $r=1$, $s=1$, and $r,s$ integers are equalities.
+If $s=n\ge2$ is an integer and $r$ is not, then
+$b(rn)\le\lfloor rn\rfloor+1+k\le n(N+1)+k<n(N+1+k)$.
+If neither is an integer (denominators $2^k,2^l$, $M=\lfloor s\rfloor$), then
+$b(rs)\le (N+1)(M+1)+k+l<(N+1+k)(M+1+l)$, since the difference is $Nl+Mk+kl>0$.
+\end{proof}
+
+\begin{theorem}\label{t:mixed}
+Let $a\in\D$, $c\notin\D$. Then $b(xy)=b(x)\otimes b(y)$ iff $a=0$ and
+($|r|=1$ or $|s|=1$ or $r,s\in\mathbb Z$).
+\end{theorem}
+\begin{proof}
+Here $a+c\notin\D$, so $b(xy)=\omega^\omega b(rs)\le\omega^{\omega+1}$ and
+$b(x)\otimes b(y)=\alpha\otimes\omega^\omega b(s)$ with $\alpha=b(r\omega^a)$.
+
+\emph{$a\ne0$.} Then $\alpha\ge\omega$, so the right side is at least $\omega^{\omega+1}$.
+Equality would need $b(rs)=\omega$, $\alpha=\omega$ and $b(s)=1$. But $\alpha=\omega$ forces $a=\pm1$, $|r|=1$,
+and then $b(rs)=1$, a contradiction.
+
+\emph{$a=0$.} Now $\alpha=b(r)$. If $b(r),b(s)$ are finite, the right side is $\omega^\omega b(r)b(s)$;
+apply Lemma~\ref{l:coef}. If $b(r)=m$ is finite and $b(s)=\omega$, the right side is $\omega^{\omega+1}m$
+and $b(xy)\le\omega^{\omega+1}$, with equality iff $m=1$ (then $rs=\pm s$). If $b(r)=\omega$ and $b(s)=n$,
+the same argument gives $n=1$. If both are $\omega$, the right side is $\omega^{\omega+2}>b(xy)$.
+\end{proof}
+
+\section{Dyadic exponents}
+Let $a,c\in\D$ and $\delta=p(a)+p(c)-p(a+c)$. Call $t\omega^e$ \emph{flat} if the expansion of $e$
+is empty or ends in $+$ and $t\in\D$, and \emph{tail} otherwise; put $\tau=0$ or $1$ accordingly.
+Let $\mu(e)$ be the number of consecutive minuses just before the last plus of $e$
+($0$ if there is no plus) and $\nu(e)$ the number of trailing minuses.
+
+\begin{theorem}\label{t:dy}
+Let $a,c\in\D$. Then $b(xy)=b(x)\otimes b(y)$ iff $\delta=0$ and one of the following holds.
+\begin{enumerate}
+\item Both factors are flat. Let $(u,\sigma)$ be the (coefficient, exponent) of the factor whose exponent has
+fewer fractional binary digits (either one if both are integers) and $(v,\lambda)$ the other. Then
+$\mu(\sigma)=0$, $\mu(a+c)=\mu(\lambda)$, and either $|u|=1$, or $\mu(\lambda)=0$ and ($|v|=1$ or $r,s\in\mathbb Z$).
+\item Exactly one factor is flat, say $s\omega^c$. Then $|s|=1$, $\mu(c)=0$ and $\nu(a+c)=\nu(a)$.
+\end{enumerate}
+In particular two tail factors never give equality.
+\end{theorem}
+
+\subsection{Birthdays of monomials}
+\begin{lemma}\label{l:closed}
+Let $e\in\D$, $n=p(e)$. If $t\omega^e$ is flat, $b(t\omega^e)=\omega^n\,(\mu(e)+b(t))$. If it is tail,
+$b(t\omega^e)=\omega^{n+1}H+\omega^nR$, where $(H,R)=(\nu(e),\,b(t)-1)$ for $t\in\D$ and
+$(H,R)=(\nu(e)+1,\,0)$ for $t\notin\D$; here $H\ge1$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:b} the exponents $q_\tau+1$ do not decrease, and ordinal addition absorbs lower powers, so
+only the largest power in $b(\omega^e)$ survives. If $e$ is empty, $b(\omega^e)=1$. If $e$ ends in $+$, the
+largest power is $\omega^n$, contributed by the last plus and the $\mu(e)$ minuses before it, so
+$b(\omega^e)=\omega^n(\mu(e)+1)$. If $e$ ends in $-$, the trailing minuses give $b(\omega^e)=\omega^{n+1}\nu(e)$.
+Add $\omega^n\rho(t)$, with $\rho(t)=b(t)-1$ or $\omega$.
+\end{proof}
+
+\subsection{Exponent arithmetic}
+Write $e=N+\{e\}$ with $N=\lfloor e\rfloor$. Let $\{e\}$ have $k$ binary digits $d_1\dots d_k$, $d_k=1$
+($k=0$ for integers).
+
+\begin{lemma}\label{l:delta}
+$\delta\ge0$, and $\delta=0$ iff the fractional digits of $a$ and $c$ are disjoint and
+$\lfloor a\rfloor\lfloor c\rfloor\ge0$.
+\end{lemma}
+\begin{proof}
+Let $a=n+\alpha$, $c=m+\beta$, let $\varepsilon\in\{0,1\}$ be the carry from $\alpha+\beta$ into the units
+and $K\ge\varepsilon$ the number of binary carries. Then $s(\{a+c\})=s(\alpha)+s(\beta)-K-\varepsilon$, so
+$\delta=D+K$ with $D=\max(n,0)+\max(m,0)+\varepsilon-\max(n+m+\varepsilon,0)\ge0$. Now $K=0$ means the digits
+are disjoint; then $\varepsilon=0$, and $D=0$ iff $nm\ge0$.
+\end{proof}
+
+For $k\ge1$ the expansion of $e$ is $+^{N+1}\,-\,d_1\dots d_{k-1}$ if $N\ge0$, and
+$-^{|N|}\,+\,d_1\dots d_{k-1}$ if $N<0$ (digit $1$ read as $+$, $0$ as $-$). Put $z=-1$ if $N\ge0$,
+$z=0$ if $N<0$, and $M(e)=\{z\}\cup\{i:d_i=1\}$. Reading off the expansion:
+$\nu(e)=k-j-1$, where $j=\max\{i\in M(e):i<k\}$; for $k\ge2$, $e$ ends in $+$ iff $d_{k-1}=1$, and then
+$\mu(e)=k-2-h$ with $h=\max\{i\in M(e):i<k-1\}$. For $k=1$, $e$ ends in $+$ iff $N<0$, and then
+$\mu(e)=|N|$. An integer $N\ge0$ has $\mu=\nu=0$; an integer $N<0$ ends in $-$ with $\nu=|N|$.
+
+\begin{lemma}\label{l:mono}
+Suppose $\delta=0$ and $a$ has more fractional digits than $c$. Then $\nu(a+c)\le\nu(a)$. If moreover
+both $a$ and $c$ end in $+$ or are empty, then $a+c$ ends in $+$ and $\mu(a+c)\le\mu(a)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:delta}, $g=a+c$ has as fractional digits the union of those of $a$ and $c$, and
+$\lfloor g\rfloor=\lfloor a\rfloor+\lfloor c\rfloor$ with summands of weakly equal sign. Hence $g$ has the
+same $k$ as $a$, its digit set contains that of $a$, and $z(g)\ge z(a)$. So $j$ and $h$ do not decrease.
+This gives the claims for $k\ge2$ and the claim on $\nu$ for $k=1$. If $k=1$ and $a$ ends in $+$, then
+$\lfloor a\rfloor<0$ and $c$ is an integer that is $\ge0$ and $\le0$, so $c=0$.
+\end{proof}
+
+\begin{lemma}\label{l:nu}
+If $\delta=0$ and $c$ is empty or ends in $+$, then $\nu(a+c)\le\nu(a)$.
+\end{lemma}
+\begin{proof}
+If $a$ has more fractional digits, use Lemma~\ref{l:mono}. If $c$ has more, the same lemma with the roles
+exchanged gives $\nu(a+c)\le\nu(c)=0$. Otherwise, by disjointness, both are integers. Then $c\ge0$; if
+$a\ge0$ then $\nu(a+c)=0$, and if $a<0$ then $c=0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:dy}}
+Put $g=a+c$, $n=p(g)$, $F_x=\mu(a)+b(r)$, $F_y=\mu(c)+b(s)$. By Lemma~\ref{l:closed} the leading
+exponent of $b(t\omega^e)$ is $p(e)+\tau$, so equality forces $\delta+\tau_x+\tau_y=\tau_{xy}\le1$.
+Hence two tail factors are strict, and with exactly one tail factor $\delta=0$, $\tau_{xy}=1$.
+
+\paragraph{Two flat factors: $\delta=0$ is necessary.}
+If not, then $\delta=\tau_{xy}=1$. Here $b(x)\otimes b(y)=\omega^{n+1}F_xF_y$, while $rs\in\D$ gives
+$b(xy)=\omega^{n+1}\nu(g)+\omega^n(b(rs)-1)$; so equality needs $\nu(g)=F_xF_y$, and we show this fails or
+that $g$ ends in $+$. Let $a$ have $k$ and $c$ have $l\le k$ fractional digits. Recall $\delta=D+K$.
+\begin{itemize}
+\item $k=0$: both exponents are integers $\ge0$, so $\delta=0$, excluded.
+\item Disjoint digits ($K=0$) with $k\ge2$: $d_{k-1}(g)=1$, so $g$ ends in $+$.
+\item $k=1$, $l=0$: $\lfloor a\rfloor<0$, $c\ge0$. If $g$ ends in $-$ then $g>0$ and $\nu(g)=1$,
+whereas $F_x\ge\mu(a)+1\ge2$.
+\item Overlapping digits ($K\ge1$): $\delta=1$ would need $K=1$, $D=0$. If $k=l=1$ then
+$\lfloor a\rfloor,\lfloor c\rfloor<0$, $\varepsilon=1$ and $D=1$. If $k=l\ge2$, or $l=k-1\ge2$, there are two
+carries. If $k=2$, $l=1$, then $\lfloor c\rfloor<0$, $\varepsilon=1$ and $D\ge1$. If $1\le l\le k-2$, carries do
+not change digits $k-1,k$, so $g$ ends in $+$.
+\end{itemize}
+
+\paragraph{Two flat factors with $\delta=0$.}
+If both exponents are integers, they are $\ge0$; otherwise Lemma~\ref{l:mono} applies. Either way $xy$ is
+flat and $\mu(g)\le A$, where $A=\mu(\lambda)$. Let $C=\mu(\sigma)$, $B=b(v)$, $S=b(u)$. Equality reads
+$\mu(g)+b(rs)=(A+B)(C+S)$, and by Lemma~\ref{l:coef}
+\[
+(A+B)(C+S)=A+BS+AC+A(S-1)+BC\ \ge\ \mu(g)+b(rs).
+\]
+Since $B\ge1$, equality holds iff $C=0$, $AS=A$, $\mu(g)=A$ and $b(rs)=BS$. If $|u|=1$ then $S=1$ and
+$b(rs)=BS$ automatically. If $|u|\ne1$ then $A=0$ is needed, and $b(rs)=BS$ means $|v|=1$ or
+$r,s\in\mathbb Z$ (Lemma~\ref{l:coef}).
+
+\paragraph{One tail factor $x$, one flat factor $y$, $\delta=0$.}
+Now $b(x)\otimes b(y)=\omega^{n+1}H_xF_y+\omega^nR_xF_y$, and $xy$ is tail. So equality means
+$H_{xy}=H_xF_y$ and $R_{xy}=R_xF_y$. By Lemma~\ref{l:nu}, $\nu(g)\le\nu(a)$.
+
+If $r\in\D$, then $H_x=\nu(a)\ge1$ and $H_{xy}=\nu(g)\le H_x$. Hence $F_y=1$ and $\nu(g)=\nu(a)$.
+
+If $r\notin\D$, then $H_x=\nu(a)+1$ and $R_x=0$, so $R_{xy}=0$: either $rs\notin\D$ or $|rs|=1$. In the
+second case $H_{xy}=\nu(g)<H_x$, impossible. In the first, $H_{xy}=\nu(g)+1\le H_x$, so again $F_y=1$ and
+$\nu(g)=\nu(a)$.
+
+Finally $F_y=1$ means $\mu(c)=0$ and $|s|=1$. Conversely, under these conditions $rs=\pm r$, $xy$ is tail
+since $\nu(g)=\nu(a)$ (or $r\notin\D$), and the $H$, $R$ terms agree. \qed
+
+\section{The inequality}
+\begin{proposition}
+$b(xy)\le b(x)\otimes b(y)$ for all real monomials $x,y$.
+\end{proposition}
+\begin{proof}
+Theorems~\ref{t:two} and~\ref{t:mixed} and their proofs cover non-dyadic exponents. Let $a,c\in\D$. The
+leading exponent on the left is $n+\tau_{xy}$ and on the right $n+\delta+\tau_x+\tau_y$. A strictly larger
+right exponent gives a strict inequality. The remaining cases are those with
+$\delta+\tau_x+\tau_y\le\tau_{xy}$; since $\tau_{xy}\le1$ they are the following.
+
+\emph{Both flat, $\delta=1$:} the case analysis above shows $\nu(g)<F_xF_y$, since $g$ ends in $-$ only
+for $k=1$, $l=0$ (where $\nu(g)=1<F_x$). The other cases there force $\delta\ne1$ or $g$ ending in $+$.
+
+\emph{Both flat, $\delta=0$:} then $xy$ is flat, both sides are $\omega^n$ times an integer, and the
+displayed inequality in the proof of Theorem~\ref{t:dy} compares the integers.
+
+\emph{One tail, $\delta=0$, $\tau_{xy}=1$:} by Lemma~\ref{l:nu}, $H_{xy}\le H_xF_y$. If this is strict we are done. If it
+is an equality then $F_y=1$, so $|s|=1$ and $R_{xy}=R_x$.
+\end{proof}
+
+\section{Computation}
+Theorem~\ref{t:dy} agrees with direct evaluation of \eqref{eq:b}, trivial cases included, for all
+exponents in $[-5,5]$ with denominators $\le16$ (11 coefficients) and in $[-4,4]$ with denominators
+$\le64$ (5 coefficients): about $9.7$ million cases, no mismatch. The lemmas are tested separately.
+This checks the statements on a finite range only; the non-dyadic theorems are not machine-checked.
+
+An earlier research record stated a form of case 1 without requiring $\mu(\sigma)=0$. It fails for $r=s=1$,
+$a=-73/16$, $c=-9/2$: here $b(x)\otimes b(y)=\omega^4\cdot6$ and $b(xy)=\omega^4$.
+
+\section{Relation to prior work}
+Whether $b(xy)\le b(x)b(y)$ holds for all surreal numbers is, as far as we know, open; J.~Simons'
+expository notes \emph{Meet the surreal numbers} mention it, Gonshor's weaker bound, and an already proved
+special case that we have not identified. No systematic literature comparison has been made, and novelty
+is not claimed.
+
+\section*{AI-assistance statement}
+The research record with the problem, invariants and candidate theorems was supplied by the author.
+The proofs, code, computations, correction and repository were produced with substantial assistance
+from Claude (Anthropic). The author is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{Gon} H.~Gonshor, \emph{An Introduction to the Theory of Surreal Numbers},
+London Mathematical Society Lecture Note Series 110, Cambridge University Press, 1986.
+\end{thebibliography}
+\end{document}

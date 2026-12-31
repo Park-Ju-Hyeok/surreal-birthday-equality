@@ -1,0 +1,10 @@
+exponents in [-5,5], denominator <= 16, coefficients ['1', '-1', '2', '-3', '1/2', '3/4', '3/2', '5/4', '1/3', '3', '-2/3']
+  {'cases': 3129361, 'trivial': 7080, 'equal': 24424, 'mismatch_theorem': 0, 'mismatch_record': 1080, 'mismatch_corrected': 0, 'delta_neg': 0, 'delta_pos_equal': 0, 'tail_tail_equal': 0}
+   record ('1', '-73/16', '1', '-9/2', 'actual=False')
+   record ('1', '-73/16', '-1', '-9/2', 'actual=False')
+   record ('-1', '-73/16', '1', '-9/2', 'actual=False')
+exponents in [-4,4], denominator <= 64, coefficients ['1', '-1', '3/4', '1/3', '3']
+  {'cases': 6568969, 'trivial': 10256, 'equal': 33945, 'mismatch_theorem': 0, 'mismatch_record': 6080, 'mismatch_corrected': 0, 'delta_neg': 0, 'delta_pos_equal': 0, 'tail_tail_equal': 0}
+   record ('1', '-249/64', '1', '-29/8', 'actual=False')
+   record ('1', '-249/64', '-1', '-29/8', 'actual=False')
+   record ('-1', '-249/64', '1', '-29/8', 'actual=False')
